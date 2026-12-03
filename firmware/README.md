@@ -1,6 +1,6 @@
 > Firmware diagnostik terbaru: Serial115200 menampilkan WiFi, NTP, HTTP/TLS, mode dan UID. Kirim STATUS dengan Newline. Wajib upload ulang untuk memakai log baru. Pin dan sudut40/180 tetap.
 
-# Firmware Arduino IDE — CampusPay / OneParking
+# Firmware Arduino IDE — OneParking
 
 Buka `OneParking/OneParking.ino`. Board NodeMCU1.0 ESP-12E, core ESP8266 **3.1.0**; MFRC522 **1.4.12**, ArduinoJson **7.0.4**. Servo, SPI dan WiFi berasal dari core. PlatformIO tidak diperlukan.
 

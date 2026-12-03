@@ -10,7 +10,6 @@ const {
     loadHistory,
     run,
     rupiah,
-    exportUrl,
 } = useParkingStore();
 const filters = reactive({
     query: "",
@@ -40,7 +39,6 @@ onMounted(() => apply());
                     {{ historyTotal }} hasil.
                 </p>
             </div>
-            <a :href="exportUrl(filters)" class="button-link">Ekspor CSV</a>
         </div>
         <form @submit.prevent="apply()">
             <div class="toolbar">

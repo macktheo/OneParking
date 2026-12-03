@@ -18,7 +18,7 @@ Konfigurasi privat, database operasional, sertifikat/kunci lokal, dependency ins
 
 > Pembaruan terbaru: registrasi **UID kartu saja**, tanpa nama/NIM/nomor kendaraan. Ikuti `docs/REGISTRASI_UID.md`; firmware sekarang memiliki log WiFi/NTP/HTTP/TLS/UID dan perintah Serial `STATUS`.
 
-# OneParking / CampusPay — MVP terintegrasi
+# OneParking — MVP terintegrasi
 
 Proyek aktif di `D:\OneParking`. Website menggunakan desain **branch `UI/UX`, commit `6863b33`**, dari folder `campuspay-ui`. Desain CampusPay ungu, logo, sidebar, login dan grafik dipertahankan; aksi dummy diganti dengan Vue + Laravel API dan data MySQL. Source acuan disimpan di `ui-reference/campuspay-ui`, tidak dijalankan sebagai aplikasi utama.
 

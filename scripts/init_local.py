@@ -1,6 +1,6 @@
 """Generate private local configuration without printing credentials."""
 from pathlib import Path
-import datetime,ipaddress,json,re,secrets,socket
+import datetime,ipaddress,json,re,secrets,socket,subprocess
 from cryptography import x509
 from cryptography.x509.oid import NameOID
 from cryptography.hazmat.primitives import hashes,serialization
@@ -20,11 +20,29 @@ save(root/'infra/.env',db)
 envfile=root/'backend/.env'
 if not envfile.exists():envfile.write_text((root/'backend/.env.example').read_text(),encoding='utf-8')
 env=values(envfile)
-try:
- sock=socket.socket(socket.AF_INET,socket.SOCK_DGRAM);sock.connect(('1.1.1.1',80));host=sock.getsockname()[0];sock.close()
-except OSError:host='127.0.0.1'
+def detect_lan_ip():
+ try:
+  out=subprocess.check_output(['ipconfig'],text=True,encoding='utf-8',errors='ignore')
+  skip=('warp','vethernet','wsl','docker','vmware','virtualbox','loopback','bluetooth','tailscale','zerotier','tap','tun')
+  sections=re.split(r'\r?\n(?=\S.*:\s*$)',out,flags=re.M)
+  candidates=[]
+  for sec in sections:
+   header=sec.splitlines()[0].lower() if sec.splitlines() else ''
+   if any(k in header for k in skip):continue
+   ip_m=re.search(r'IPv4 Address[.\s]*:\s*([0-9]+\.[0-9]+\.[0-9]+\.[0-9]+)',sec)
+   gw_m=re.search(r'Default Gateway[.\s]*:\s*([0-9]+\.[0-9]+\.[0-9]+\.[0-9]+)',sec)
+   if ip_m and not ip_m.group(1).startswith('169.254.'):
+    candidates.append((bool(gw_m),0 if 'wi-fi' in header or 'wireless' in header else 1,ip_m.group(1)))
+  if candidates:
+   candidates.sort(key=lambda x:(not x[0],x[1]))
+   return candidates[0][2]
+ except Exception:pass
+ try:
+  sock=socket.socket(socket.AF_INET,socket.SOCK_DGRAM);sock.connect(('1.1.1.1',80));ip=sock.getsockname()[0];sock.close();return ip
+ except OSError:return '127.0.0.1'
+host=detect_lan_ip()
 token=env.get('DEVICE_TOKEN') or secrets.token_hex(32)
-save(envfile,{'APP_NAME':'CampusPay','APP_DEBUG':'false','APP_URL':f'https://{host}:8443','DB_CONNECTION':'mysql','DB_HOST':'127.0.0.1','DB_PORT':'13307','DB_DATABASE':'oneparking','DB_USERNAME':'oneparking','DB_PASSWORD':db['MYSQL_PASSWORD'],'ADMIN_EMAIL':env.get('ADMIN_EMAIL') or 'admin@oneparking.test','ADMIN_PASSWORD':env.get('ADMIN_PASSWORD') or secrets.token_urlsafe(24),'VIEWER_EMAIL':env.get('VIEWER_EMAIL') or 'viewer@oneparking.test','VIEWER_PASSWORD':env.get('VIEWER_PASSWORD') or secrets.token_urlsafe(24),'DEVICE_TOKEN':token,'SESSION_SECURE_COOKIE':'true','SESSION_SAME_SITE':'lax'})
+save(envfile,{'APP_NAME':'OneParking','APP_DEBUG':'false','APP_URL':f'https://{host}:8443','DB_CONNECTION':'mysql','DB_HOST':'127.0.0.1','DB_PORT':'13307','DB_DATABASE':'oneparking','DB_USERNAME':'oneparking','DB_PASSWORD':db['MYSQL_PASSWORD'],'ADMIN_EMAIL':env.get('ADMIN_EMAIL') or 'admin@oneparking.test','ADMIN_PASSWORD':env.get('ADMIN_PASSWORD') or secrets.token_urlsafe(24),'VIEWER_EMAIL':env.get('VIEWER_EMAIL') or 'viewer@oneparking.test','VIEWER_PASSWORD':env.get('VIEWER_PASSWORD') or secrets.token_urlsafe(24),'DEVICE_TOKEN':token,'SESSION_SECURE_COOKIE':'true','SESSION_SAME_SITE':'lax'})
 certs=root/'infra/certs';certs.mkdir(exist_ok=True);now=datetime.datetime.now(datetime.timezone.utc)
 def keypem(k):return k.private_bytes(serialization.Encoding.PEM,serialization.PrivateFormat.TraditionalOpenSSL,serialization.NoEncryption())
 if (certs/'root-ca-key.pem').exists():

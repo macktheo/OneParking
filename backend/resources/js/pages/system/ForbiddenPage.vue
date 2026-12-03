@@ -5,6 +5,6 @@
         <p>Pengguna tidak memiliki hak akses administrator.</p>
         <RouterLink to="/login" class="button-link">Kembali ke login</RouterLink
         ><RouterLink to="/display">Digital Gate Display →</RouterLink
-        ><small>OneParking · CampusPay</small>
+        ><small>OneParking</small>
     </main>
 </template>

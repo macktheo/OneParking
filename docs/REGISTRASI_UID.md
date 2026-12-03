@@ -7,7 +7,7 @@ Perubahan sesuai permintaan: registrasi hanya UID kartu, tanpa nama, NIM atau no
 1. Tutup/buka ulang `D:\OneParking\firmware\OneParking\OneParking.ino` agar Arduino IDE memuat perubahan dari disk.
 2. Pastikan `secrets.h` berisi WiFi2,4GHz, URL server LAN, token dan CA yang benar. Nilai rahasia tidak diubah oleh pembaruan ini.
 3. Upload ulang ke port ESP yang tersedia (terakhir COM3).
-4. Buka Serial Monitor **115200 baud**, lalu tekan RST pada board. Boot ROM mungkin mencetak karakter pada baud lain sebelum banner aplikasi115200; baca log setelah banner CampusPay.
+4. Buka Serial Monitor **115200 baud**, lalu tekan RST pada board. Boot ROM mungkin mencetak karakter pada baud lain sebelum banner aplikasi115200; baca log setelah banner OneParking.
 5. Untuk ringkasan kapan pun, kirim **STATUS** dan pilih line ending **Newline**. `HELP` menampilkan perintah.
 
 ## Log yang diharapkan

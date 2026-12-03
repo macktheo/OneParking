@@ -1,4 +1,4 @@
-"""Local HTTPS reverse proxy for CampusPay LAN prototype (HTTP/1.1)."""
+"""Local HTTPS reverse proxy for OneParking LAN prototype (HTTP/1.1)."""
 import argparse,http.server,http.client,ssl,sys,socket
 from pathlib import Path
 p=argparse.ArgumentParser();p.add_argument('--port',type=int,default=8443);p.add_argument('--upstream',type=int,default=8000);p.add_argument('--bind',default='127.0.0.1');a=p.parse_args()
@@ -40,7 +40,7 @@ class TLSServer(http.server.ThreadingHTTPServer):
   except (ssl.SSLError,TimeoutError,ConnectionError):pass
 ctx=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER);ctx.minimum_version=ssl.TLSVersion.TLSv1_2;ctx.load_cert_chain(root/'infra/certs/server.pem',root/'infra/certs/server-key.pem')
 server=TLSServer((a.bind,a.port),Proxy)
-print(f'CampusPay HTTPS ready: port {a.port}, upstream loopback {a.upstream}',flush=True)
+print(f'OneParking HTTPS ready: port {a.port}, upstream loopback {a.upstream}',flush=True)
 try:server.serve_forever()
 except KeyboardInterrupt:pass
 finally:server.server_close()

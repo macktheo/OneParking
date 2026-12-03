@@ -504,19 +504,6 @@ export function createParkingStore(router) {
             );
         });
     }
-    function exportUrl(filters = selectedHistory) {
-        return business(
-            "transactions/export?" +
-                new URLSearchParams(
-                    Object.fromEntries(
-                        Object.entries(filters).filter(
-                            ([, v]) =>
-                                v !== "" && v !== null && v !== undefined,
-                        ),
-                    ),
-                ),
-        );
-    }
     watch(
         () => [topup.cardId, topup.amount],
         () => {
@@ -593,6 +580,5 @@ export function createParkingStore(router) {
         saveSettings,
         recoverPending,
         reconcileTopup,
-        exportUrl,
     };
 }

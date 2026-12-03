@@ -115,9 +115,8 @@ try:
  status,display=guest.call('/api/v1/display/status');assert status==200
  serialized=json.dumps(display);assert all(x not in serialized for x in [uid,'0001','QA <script>',token])
  assert A('transactions?status=REJECTED')[1]['total']>=3
- assert A('transactions/export?status=REJECTED')[0]==200
  assert A('audit-logs')[1]
- record('Sanitized live display, rejected history, CSV and audit (TC26)')
+ record('Sanitized live display, rejected history and audit (TC26)')
  samples=[]
  for _ in range(20):
   before=time.monotonic();assert scan('FACEB00C',version)[0]==200;samples.append((time.monotonic()-before)*1000)

@@ -58,7 +58,7 @@ async function signOut() {
                 <p class="text-xs font-bold">
                     {{ user?.name || "Administrator" }}
                 </p>
-                <p class="text-[10px] text-slate-400">Admin CampusPay</p>
+                <p class="text-[10px] text-slate-400">Admin OneParking</p>
             </div>
             <button
                 class="rounded-xl p-2 text-slate-500 hover:bg-slate-100"

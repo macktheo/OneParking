@@ -55,7 +55,7 @@ onUnmounted(() => {
                                     ? "Ringkasan aktivitas parkir kampus."
                                     : "Kelola " +
                                       title.toLowerCase() +
-                                      " melalui server CampusPay."
+                                      " melalui server OneParking."
                             }}
                         </p>
                     </div>
@@ -82,7 +82,7 @@ onUnmounted(() => {
                     />
                 </div>
                 <p class="mt-8 text-[10px] text-slate-400">
-                    CampusPay · Saldo simulasi · Timestamp WIB · Posisi mekanik
+                    OneParking · Saldo simulasi · Timestamp WIB · Posisi mekanik
                     tanpa sensor tidak terverifikasi
                 </p>
             </section>

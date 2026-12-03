@@ -49,9 +49,7 @@ class ParkingTest extends TestCase
 
     private function card(int $balance = 20000): int
     {
-        $h = DB::table('holders')->insertGetId(['name' => 'Dummy', 'student_number' => '001', 'vehicle_plate' => 'TEST']);
-
-        return DB::table('cards')->insertGetId(['holder_id' => $h, 'uid' => '0012ABCD', 'balance' => $balance]);
+        return DB::table('cards')->insertGetId(['uid' => '0012ABCD', 'balance' => $balance]);
     }
 
     public function test_device_auth_and_admin_rbac(): void

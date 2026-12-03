@@ -10,7 +10,6 @@ const nav = [
     ["topup", "Top-up Saldo"],
     ["parking", "Sesi Parkir"],
     ["transactions", "Transaksi"],
-    ["devices", "Perangkat"],
     ["security-logs", "Audit Keamanan"],
     ["settings", "Pengaturan"],
 ];
@@ -34,7 +33,7 @@ const nav = [
                 class="h-11 w-11 shrink-0 overflow-hidden rounded-2xl bg-brand-600 shadow-lg shadow-violet-200"
             >
                 <img
-                    :src="'/assets/campuspay-mark.svg'"
+                    :src="'/assets/oneparking-mark.svg'"
                     alt=""
                     class="h-full w-full object-cover"
                 />
@@ -43,12 +42,12 @@ const nav = [
                 <div
                     class="text-lg font-extrabold tracking-tight text-slate-900"
                 >
-                    CampusPay
+                    OneParking
                 </div>
                 <div
                     class="text-[10px] font-semibold tracking-wide text-slate-400"
                 >
-                    SMART CAMPUS PARKING
+                    SMART PARKING
                 </div>
             </div></RouterLink
         >
@@ -77,7 +76,7 @@ const nav = [
         <div class="mt-auto rounded-2xl bg-brand-50 p-3">
             <p class="text-xs font-bold text-slate-800">Administrator</p>
             <p class="text-[10px] text-slate-500">
-                Admin CampusPay · Saldo simulasi
+                Admin OneParking
             </p>
         </div>
     </aside>

@@ -52,7 +52,7 @@ RC522 tidak diberi5V. Servo tidak mengambil daya dari3V3. Saat NodeMCU memakai U
 
 Hanya pada kartu MIFARE Classic1K/4K uji dengan key default yang diketahui. Aktifkan `ENABLE_CARD_WRITE_TEST=true` dalam `secrets.h`, build/upload ulang, kirim **TEST_RW** dengan newline pada Serial Monitor, lalu tap dalam5 detik.
 
-Firmware memeriksa tipe, autentikasi sector1, menulis **16 byte `CAMPUSPAY_TEST01` pada block4**, membaca balik dan membandingkan. Target bukti `WRITE_VERIFY_OK`. Block0/manufacturer dan sector trailer/key/access bits tidak ditulis. Uji ini menimpa block4; jangan memakai kartu bank, akses produksi, transportasi atau kartu yang format/pemiliknya tidak diketahui. Kembalikan flag ke false setelah uji.
+Firmware memeriksa tipe, autentikasi sector1, menulis **16 byte `ONEPARKING_TEST1` pada block4**, membaca balik dan membandingkan. Target bukti `WRITE_VERIFY_OK`. Block0/manufacturer dan sector trailer/key/access bits tidak ditulis. Uji ini menimpa block4; jangan memakai kartu bank, akses produksi, transportasi atau kartu yang format/pemiliknya tidak diketahui. Kembalikan flag ke false setelah uji.
 
 ## Troubleshooting
 

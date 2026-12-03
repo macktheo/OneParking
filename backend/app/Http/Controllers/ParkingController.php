@@ -88,32 +88,11 @@ class ParkingController extends Controller
         });
     }
 
-    public function holders()
-    {
-        return DB::table('holders')->orderByDesc('id')->get();
-    }
-
-    public function holder(Request $r, ParkingService $s, ?int $id = null)
-    {
-        $p = $r->validate(['name' => 'required|string|max:100', 'student_number' => 'required|string|max:40', 'vehicle_plate' => 'required|string|max:20']);
-
-        return DB::transaction(function () use ($p, $r, $s, $id) {
-            if ($id) {
-                abort_unless(DB::table('holders')->where('id', $id)->exists(), 404);
-                DB::table('holders')->where('id', $id)->update($p);
-            } else {
-                $id = DB::table('holders')->insertGetId($p);
-            }$s->audit('admin:'.$r->user()->id, 'HOLDER_SAVE', 'OK');
-
-            return ['id' => $id, ...$p];
-        });
-    }
-
     public function register(Request $r, ParkingService $s)
     {
-        $p = $r->validate(['claim_id'=>'required|uuid','holder_id'=>'nullable|integer|exists:holders,id']);
+        $p = $r->validate(['claim_id'=>'required|uuid']);
 
-        return DB::transaction(function () use ($p, $r, $s) {
+        return DB::transaction(function () use ($r, $s, $p) {
             DB::table('settings')->where('id', 1)->lockForUpdate()->first();
             $scan = $s->consume($p['claim_id'], $r->user()->id, 'REGISTER', hash('sha256', $r->session()->getId()));
             $existing = DB::table('cards')->where('uid', $scan->uid)->lockForUpdate()->first();
@@ -123,7 +102,7 @@ class ParkingController extends Controller
                 $s->audit('admin:'.$r->user()->id, 'CARD_RESTORE', 'OK', null, ['card_id'=>$existing->id]);
                 return ['id'=>$existing->id,'uid'=>$existing->uid,'balance'=>$existing->balance,'restored'=>true];
             }
-            $id = DB::table('cards')->insertGetId(['holder_id'=>$p['holder_id']??null,'uid'=>$scan->uid,'balance'=>0,'status'=>'ACTIVE','created_at'=>now()]);
+            $id = DB::table('cards')->insertGetId(['uid'=>$scan->uid,'balance'=>0,'status'=>'ACTIVE','created_at'=>now()]);
             $s->audit('admin:'.$r->user()->id, 'REGISTER', 'OK');
 
             return ['id'=>$id,'uid'=>$scan->uid,'balance'=>0];
@@ -310,20 +289,6 @@ class ParkingController extends Controller
     public function transactions(Request $r)
     {
         return $this->historyQuery($r)->paginate(25);
-    }
-
-    public function csv(Request $r)
-    {
-        $query = $this->historyQuery($r);
-
-        return response()->streamDownload(function () use ($query) {
-            $out = fopen('php://output', 'w');
-            fputcsv($out, ['type', 'status', 'card_id', 'uid', 'amount', 'balance_before', 'balance_after', 'request_id', 'UTC', 'reason']);
-            foreach ($query->cursor() as $row) {
-                $data = [$row->type, $row->status, $row->card_id, $row->uid, $row->amount, $row->balance_before, $row->balance_after, $row->request_id, $row->created_at, $row->reason];
-                fputcsv($out, array_map(fn ($v) => is_string($v) && preg_match('/^[=+@\-]/', $v) ? "'".$v : $v, $data));
-            }fclose($out);
-        }, 'oneparking-transactions.csv', ['Content-Type' => 'text/csv; charset=UTF-8', 'Cache-Control' => 'no-store']);
     }
 
     public function display()

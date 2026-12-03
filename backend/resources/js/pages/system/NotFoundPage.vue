@@ -5,6 +5,6 @@
         <p>Alamat yang Anda buka tidak tersedia dalam struktur website ini.</p>
         <RouterLink to="/login" class="button-link">Kembali ke login</RouterLink
         ><RouterLink to="/display">Digital Gate Display →</RouterLink
-        ><small>OneParking · CampusPay</small>
+        ><small>OneParking</small>
     </main>
 </template>

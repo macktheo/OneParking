@@ -1,7 +1,7 @@
 > Implementasi terkini mengikuti konfirmasi pengguna: RC522 RST **D3/GPIO0**, SS D2/GPIO4, servo D1/GPIO5, buka **40°** dan tutup **180°**. Tabel di bawah adalah baseline awal; wiring operasional ada di `docs/WIRING.md`. UI memakai branch `UI/UX`.
 
 # Product Requirements Document (PRD)
-## CampusPay — Secure RFID-Based Campus Parking System
+## OneParking — Secure RFID-Based Campus Parking System
 
 | Atribut | Keterangan |
 |---|---|
@@ -15,13 +15,13 @@
 
 ## 1. Ringkasan produk
 
-CampusPay adalah prototipe sistem parkir kampus dengan pembayaran saldo elektronik simulasi menggunakan kartu RFID. Satu ESP8266, satu RFID reader, dan satu servo digunakan secara bergantian untuk registrasi, top-up, gerbang masuk dan gerbang keluar. Administrator mengoperasikan sistem melalui website; halaman Digital Gate Display menggantikan LCD fisik. Backend menjadi otoritas tunggal untuk saldo, tarif, sesi parkir, dan keputusan membuka palang.
+OneParking adalah prototipe sistem parkir dengan pembayaran saldo elektronik simulasi menggunakan kartu RFID. Satu ESP8266, satu RFID reader, dan satu servo digunakan secara bergantian untuk registrasi, top-up, gerbang masuk dan gerbang keluar. Administrator mengoperasikan sistem melalui website; halaman Digital Gate Display menggantikan LCD fisik. Backend menjadi otoritas tunggal untuk saldo, tarif, sesi parkir, dan keputusan membuka palang.
 
 Produk hanya menggunakan kartu uji milik kelompok dan saldo simulasi, bukan kartu uang elektronik bank atau uang sungguhan.
 
 ## 2. Latar belakang dan tujuan
 
-Studi kasus meminta pembacaan identitas kartu, penulisan dan penyimpanan data, pengisian saldo, pencatatan waktu masuk/keluar, pemotongan saldo otomatis, serta pengujian keamanan dan validasi transaksi. CampusPay harus membuktikan bahwa akses tidak sah, saldo tidak cukup, transaksi ganda, dan kegagalan transaksi ditangani tanpa merusak konsistensi data.
+Studi kasus meminta pembacaan identitas kartu, penulisan dan penyimpanan data, pengisian saldo, pencatatan waktu masuk/keluar, pemotongan saldo otomatis, serta pengujian keamanan dan validasi transaksi. OneParking harus membuktikan bahwa akses tidak sah, saldo tidak cukup, transaksi ganda, dan kegagalan transaksi ditangani tanpa merusak konsistensi data.
 
 ### 2.1 Sasaran keberhasilan MVP
 

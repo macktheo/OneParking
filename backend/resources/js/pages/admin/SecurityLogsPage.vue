@@ -19,7 +19,6 @@ const filtered = computed(() =>
         <div class="section-heading">
             <div>
                 <h2>Audit keamanan</h2>
-                <p>Aktivitas dan penolakan, tanpa password atau token.</p>
             </div>
         </div>
         <div class="toolbar">

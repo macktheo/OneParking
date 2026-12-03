@@ -44,25 +44,25 @@ async function submit() {
             <div class="flex items-center gap-3">
                 <div class="h-12 w-12 overflow-hidden rounded-2xl bg-white/15">
                     <img
-                        :src="'/assets/campuspay-mark.svg'"
-                        alt="CampusPay"
+                        :src="'/assets/oneparking-mark.svg'"
+                        alt="OneParking"
                         class="h-full w-full object-cover"
                     />
                 </div>
                 <div>
-                    <p class="text-xl font-extrabold">CampusPay</p>
-                    <p class="text-xs text-violet-100">Smart Campus Parking</p>
+                    <p class="text-xl font-extrabold">OneParking</p>
+                    <p class="text-xs text-violet-100">Smart Parking</p>
                 </div>
             </div>
 
             <div>
                 <p class="text-sm font-semibold text-violet-100">
-                    SISTEM PARKIR KAMPUS BERBASIS RFID
+                    SISTEM PARKIR BERBASIS RFID
                 </p>
                 <h1
                     class="mt-4 max-w-lg text-5xl font-extrabold leading-tight tracking-tight"
                 >
-                    Kelola parkir kampus dengan lebih aman dan mudah.
+                    Kelola parkir dengan lebih aman dan mudah.
                 </h1>
                 <p class="mt-5 max-w-md text-sm leading-7 text-violet-100/80">
                     Satu platform untuk mengelola kartu RFID, saldo simulasi,
@@ -71,7 +71,7 @@ async function submit() {
             </div>
 
             <p class="text-xs text-violet-100/60">
-                © 2026 CampusPay · Prototipe Akademik
+                © 2026 OneParking · Prototipe Akademik
             </p>
         </div>
 
@@ -82,15 +82,15 @@ async function submit() {
                         class="h-11 w-11 overflow-hidden rounded-2xl bg-brand-600"
                     >
                         <img
-                            :src="'/assets/campuspay-mark.svg'"
-                            alt="CampusPay"
+                            :src="'/assets/oneparking-mark.svg'"
+                            alt="OneParking"
                             class="h-full w-full object-cover"
                         />
                     </div>
                     <div>
-                        <p class="text-lg font-extrabold">CampusPay</p>
+                        <p class="text-lg font-extrabold">OneParking</p>
                         <p class="text-[10px] text-slate-400">
-                            SMART CAMPUS PARKING
+                            SMART PARKING
                         </p>
                     </div>
                 </div>
@@ -101,8 +101,8 @@ async function submit() {
                             class="mb-5 hidden h-12 w-12 overflow-hidden rounded-2xl bg-brand-600 lg:block"
                         >
                             <img
-                                :src="'/assets/campuspay-mark.svg'"
-                                alt="CampusPay"
+                                :src="'/assets/oneparking-mark.svg'"
+                                alt="OneParking"
                                 class="h-full w-full object-cover"
                             />
                         </div>
@@ -110,7 +110,7 @@ async function submit() {
                             Selamat Datang
                         </h2>
                         <p class="mt-2 text-sm text-slate-500">
-                            Masuk untuk mengelola sistem parkir kampus.
+                            Masuk untuk mengelola sistem parkir.
                         </p>
                     </div>
 
@@ -162,15 +162,6 @@ async function submit() {
                             </div></label
                         >
 
-                        <div class="flex items-center justify-between text-xs">
-                            <span class="text-slate-400"
-                                >Saldo simulasi, bukan uang bank</span
-                            >
-                            <span class="font-semibold text-brand-600"
-                                >Akses administrator</span
-                            >
-                        </div>
-
                         <button
                             class="btn-primary w-full py-3"
                             type="submit"
@@ -180,18 +171,10 @@ async function submit() {
                             <UiIcon name="arrow" :size="16" />
                         </button>
                     </form>
-
-                    <p
-                        class="mt-6 text-center text-[11px] leading-5 text-slate-400"
-                    >
-                        Akses hanya untuk administrator yang berwenang. Tidak
-                        tersedia pendaftaran akun publik.
-                    </p>
                 </div>
 
                 <p class="mt-5 text-center text-[11px] text-slate-400">
-                    CampusPay v1.0 · Saldo simulasi
-                    <RouterLink class="ml-2 text-brand-600" to="/display"
+                    <RouterLink class="text-brand-600" to="/display"
                         >Digital Display ↗</RouterLink
                     >
                 </p>

@@ -1,6 +1,6 @@
 > Pembaruan terbaru: registrasi **UID kartu saja**, tanpa nama/NIM/nomor kendaraan. Ikuti `docs/REGISTRASI_UID.md`; firmware sekarang memiliki log WiFi/NTP/HTTP/TLS/UID dan perintah Serial `STATUS`.
 
-# Kontrak API CampusPay v1 — implementasi terintegrasi
+# Kontrak API OneParking v1 — implementasi terintegrasi
 
 HTTPS origin sama. Vue disajikan Laravel, cookie session Laravel + CSRF controller Sanctum. Prefix bisnis `/api/v1`. Semua JSON request menggunakan Accept/Content-Type application/json. Token perangkat hanya pada Authorization header, tidak pada URL/log/bundle frontend.
 

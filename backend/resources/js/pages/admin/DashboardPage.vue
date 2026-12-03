@@ -26,9 +26,6 @@ const today = new Intl.DateTimeFormat("id-ID", {
     <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
             <p class="text-lg font-extrabold">Selamat datang, Admin</p>
-            <p class="text-xs text-slate-500">
-                Berikut ringkasan operasional CampusPay.
-            </p>
         </div>
         <div class="text-xs text-slate-500">{{ today }}</div>
     </div>
@@ -37,22 +34,18 @@ const today = new Intl.DateTimeFormat("id-ID", {
             label="Kartu Aktif"
             :value="activeCards"
             icon="cards"
-            :description="cards.length + ' kartu terdaftar'"
         /><StatCard
             label="Sesi Parkir Aktif"
             :value="activeSessions"
             icon="parking"
-            description="Sesi yang belum selesai"
         /><StatCard
             label="Pendapatan Parkir"
             :value="rupiah(revenue)"
             icon="topup"
-            description="Pembayaran yang sudah di-commit"
         /><StatCard
             label="Transaksi Ditolak"
             :value="rejected"
             icon="audit"
-            description="Hasil penolakan yang dicatat server"
         />
     </div>
     <div class="mt-5 grid gap-5 xl:grid-cols-[1.7fr_1fr]">
@@ -82,32 +75,23 @@ const today = new Intl.DateTimeFormat("id-ID", {
                         {
                             icon: 'devices',
                             name: 'ESP8266',
-                            description: currentDevice?.name || 'NodeMCU utama',
                             value: currentDevice?.online ? 'Online' : 'Offline',
                         },
                         {
                             icon: 'cards',
                             name: 'RFID Reader',
-                            description: 'RC522 · laporan firmware',
                             value:
                                 currentDevice?.online &&
                                 currentDevice?.reader_ready
-                                    ? 'Dilaporkan siap'
-                                    : 'Belum terverifikasi',
+                                    ? 'Siap'
+                                    : 'Tidak Siap',
                         },
                         {
                             icon: 'settings',
                             name: 'Servo Motor',
-                            description: 'Posisi yang diperintahkan',
                             value: currentDevice?.online
                                 ? currentDevice?.commanded_position
                                 : 'UNKNOWN',
-                        },
-                        {
-                            icon: 'transactions',
-                            name: 'Heartbeat Terakhir',
-                            description: 'Pembaruan perangkat',
-                            value: time(currentDevice?.last_seen_at),
                         },
                     ]"
                     :key="item.name"
@@ -118,16 +102,10 @@ const today = new Intl.DateTimeFormat("id-ID", {
                     </div>
                     <div class="min-w-0 flex-1">
                         <p class="text-sm font-bold">{{ item.name }}</p>
-                        <p class="text-[11px] text-slate-400">
-                            {{ item.description }}
-                        </p>
                     </div>
                     <span class="badge badge-gray">{{ item.value }}</span>
                 </div>
             </div>
-            <button class="btn-secondary mt-5 w-full" @click="go('devices')">
-                Lihat Detail Perangkat <UiIcon name="arrow" :size="15" />
-            </button>
         </section>
     </div>
     <section class="card mt-5 overflow-hidden">

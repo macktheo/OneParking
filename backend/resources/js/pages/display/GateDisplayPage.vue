@@ -94,7 +94,7 @@ async function fullscreen() {
             <small>Posisi fisik palang belum terverifikasi.</small>
         </main>
         <footer>
-            <span>CampusPay · Saldo simulasi</span
+            <span>OneParking · Saldo simulasi</span
             ><button class="text-button" @click="fullscreen">Fullscreen</button>
         </footer>
         <p v-if="displayError" role="alert">{{ displayError }}</p>

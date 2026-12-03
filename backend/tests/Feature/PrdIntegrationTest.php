@@ -42,9 +42,7 @@ class PrdIntegrationTest extends TestCase
 
     private function card(): int
     {
-        $h = DB::table('holders')->insertGetId(['name' => '<script>alert(1)</script>', 'student_number' => '0001', 'vehicle_plate' => 'TEST']);
-
-        return DB::table('cards')->insertGetId(['holder_id' => $h, 'uid' => '001234AB', 'balance' => 0]);
+        return DB::table('cards')->insertGetId(['uid' => '001234AB', 'balance' => 0]);
     }
 
     public function test_supplied_firmware_heartbeat_and_command_ack_contract(): void
@@ -97,24 +95,12 @@ class PrdIntegrationTest extends TestCase
         $this->assertDatabaseCount('cards', 0);
     }
 
-    public function test_create_holder_then_attach_scanned_card(): void
-    {
-        $this->admin();
-        $h = $this->postJson('/api/v1/admin/holders', ['name' => 'Test', 'student_number' => '0001', 'vehicle_plate' => 'TEST'])->assertOk()->json('id');
-        $this->scan();
-        $claim = $this->postJson('/api/v1/admin/scan-claims')->json('claim_id');
-        $this->postJson('/api/v1/admin/cards', ['holder_id' => $h, 'claim_id' => $claim])->assertOk();
-        $this->assertDatabaseCount('holders', 1);
-        $this->assertDatabaseHas('cards', ['holder_id' => $h, 'balance' => 0]);
-    }
-
-    public function test_rejected_scans_appear_in_history_and_filters_csv(): void
+    public function test_rejected_scans_appear_in_history_and_filters(): void
     {
         $this->scan('ENTRY')->assertJsonPath('code', 'UNKNOWN_CARD');
         $this->admin();
         $r = $this->getJson('/api/v1/admin/transactions?status=REJECTED&type=SCAN_REJECTED')->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.reason', 'UNKNOWN_CARD');
         $this->getJson('/api/v1/admin/transactions?status=SUCCESS')->assertJsonCount(0, 'data');
-        $this->getJson('/api/v1/admin/transactions/export?status=REJECTED')->assertOk()->assertHeader('content-type', 'text/csv; charset=UTF-8');
         $this->getJson('/api/v1/admin/transactions?from=not-date')->assertUnprocessable();
     }
 
@@ -235,7 +221,7 @@ class PrdIntegrationTest extends TestCase
     public function test_uid_only_registration_needs_no_holder_and_flows_through_exit():void {
         $this->admin();$this->scan();$claim=$this->postJson('/api/v1/admin/scan-claims')->json('claim_id');
         $this->postJson('/api/v1/admin/cards',['claim_id'=>$claim])->assertOk()->assertJsonPath('uid','001234AB');
-        $this->assertDatabaseCount('holders',0);$this->assertDatabaseHas('cards',['uid'=>'001234AB','holder_id'=>null,'balance'=>0]);
+        $this->assertDatabaseHas('cards',['uid'=>'001234AB','balance'=>0]);
         $this->getJson('/api/v1/admin/cards')->assertJsonPath('0.uid','001234AB')->assertJsonMissingPath('0.student_number');
         $this->scan('TOPUP');$claim=$this->postJson('/api/v1/admin/scan-claims')->json('claim_id');
         $this->postJson('/api/v1/admin/topup',['claim_id'=>$claim,'request_id'=>(string)Str::uuid(),'amount'=>20000])->assertOk();

@@ -62,12 +62,6 @@ const router = createRouter({
                     meta: { title: "Transaksi" },
                 },
                 {
-                    path: "devices",
-                    name: "devices",
-                    component: () => import("../pages/admin/DevicesPage.vue"),
-                    meta: { title: "Perangkat" },
-                },
-                {
                     path: "security-logs",
                     name: "security-logs",
                     component: () =>

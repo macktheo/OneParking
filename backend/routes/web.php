@@ -23,9 +23,6 @@ Route::prefix('api/v1')->group(function () {
         Route::post('/cards', [C::class, 'register']);
         Route::delete('/cards/{id}', [C::class, 'deleteCard'])->whereNumber('id');
         Route::patch('/cards/{id}/status', [C::class, 'status'])->whereNumber('id');
-        Route::get('/holders', [C::class, 'holders']);
-        Route::post('/holders', [C::class, 'holder']);
-        Route::patch('/holders/{id}', [C::class, 'holder'])->whereNumber('id');
         Route::get('/scans/latest', [C::class, 'latestScan']);
         Route::post('/scan-claims', fn (Request $r, ParkingService $s) => $s->claim($r->user()->id, hash('sha256', $r->session()->getId())));
         Route::get('/requests/{id}', function (Request $r, string $id) {
@@ -37,7 +34,6 @@ Route::prefix('api/v1')->group(function () {
         Route::post('/topup', [C::class, 'topup']);
         Route::get('/parking', [C::class, 'parking']);
         Route::get('/transactions', [C::class, 'transactions']);
-        Route::get('/transactions/export', [C::class, 'csv']);
         Route::get('/devices', [C::class, 'devices']);
         Route::patch('/devices/{id}/mode', [C::class, 'mode'])->whereNumber('id');
         Route::get('/settings', fn () => DB::table('settings')->first());
